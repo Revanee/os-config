@@ -34,8 +34,12 @@
     kubectl
     kubernetes-helm
     neovide
+    nixfmt
+    prek
     ranger
     tree
+    treefmt
+    typos
   ];
 
   environment.systemPackages = with pkgs; [
