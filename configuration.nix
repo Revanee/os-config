@@ -2,15 +2,20 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ flake-inputs, config, pkgs, ... }:
+{
+  flake-inputs,
+  config,
+  pkgs,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./packages.nix
-      flake-inputs.famedly-nixos.nixosModules.default 
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ./packages.nix
+    flake-inputs.famedly-nixos.nixosModules.default
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -79,13 +84,17 @@
   users.users."rev" = {
     isNormalUser = true;
     description = "Hristo";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+    ];
     shell = pkgs.fish;
   };
   virtualisation.docker = {
     enable = true;
-    enableOnBoot = true;              # default: start dockerd at boot
-    autoPrune.enable = true;          # clean unused images/containers
+    enableOnBoot = true; # default: start dockerd at boot
+    autoPrune.enable = true; # clean unused images/containers
   };
 
   # Allow unfree packages
@@ -105,6 +114,8 @@
   # Enable the OpenSSH daemon.
   services.pcscd.enable = true;
   # services.openssh.enable = true;
+
+  services.flatpak.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
@@ -136,10 +147,13 @@
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.05"; # Did you read the comment?
 
-  fileSystems."/nix".options = [ "x-initrd.mount" "x-systemd.lazy-unmount" ];
+  fileSystems."/nix".options = [
+    "x-initrd.mount"
+    "x-systemd.lazy-unmount"
+  ];
 
   nix.settings.experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
+    "nix-command"
+    "flakes"
+  ];
 }

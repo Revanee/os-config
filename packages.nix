@@ -9,7 +9,7 @@
         vi = "nvim";
         kc = "kubectl";
       };
-    interactiveShellInit = ''
+      interactiveShellInit = ''
         set -g fish_greeting ""
       '';
     };
@@ -35,6 +35,8 @@
     kubernetes-helm
     neovide
     nixfmt
+    opencode
+    # opencode-desktop
     prek
     ranger
     tree
