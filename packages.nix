@@ -24,6 +24,7 @@
   };
 
   users.users."rev".packages = with pkgs; [
+    claude-code
     code-cursor
     fishPlugins.z
     flake-inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -36,7 +37,6 @@
     neovide
     nixfmt
     opencode
-    # opencode-desktop
     prek
     ranger
     tree
