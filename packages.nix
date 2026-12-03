@@ -36,6 +36,7 @@
     kubernetes-helm
     neovide
     nixfmt
+    (callPackage ./orca.nix { })
     opencode
     prek
     ranger
